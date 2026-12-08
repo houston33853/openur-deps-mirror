@@ -10,7 +10,7 @@ if ! command -v gh >/dev/null 2>&1; then
 fi
 
 cd "${SCRIPT_DIR}"
-shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+(cd "${SCRIPT_DIR}/assets" && shasum -a 256 -c ../SHA256SUMS.txt)
 
 if gh release view "${TAG}" >/dev/null 2>&1; then
     gh release upload "${TAG}" assets/* SHA256SUMS.txt --clobber
